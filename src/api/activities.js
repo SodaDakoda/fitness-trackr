@@ -41,10 +41,20 @@ export async function deleteActivity(token, id) {
     },
   });
 
-  const result = await response.json();
+  // If API returns 204 No Content, stop here
+  if (response.status === 204) {
+    return { success: true };
+  }
+
+  let result = null;
+  try {
+    result = await response.json();
+  } catch {
+    result = null;
+  }
 
   if (!response.ok) {
-    throw Error(result.message);
+    throw Error(result?.message || "Failed to delete activity");
   }
 
   return result;
