@@ -12,10 +12,6 @@ export async function getActivities() {
   }
 }
 
-/**
- * Sends a new activity to the API to be created.
- * A valid token is required.
- */
 export async function createActivity(token, activity) {
   if (!token) {
     throw Error("You must be signed in to create an activity.");
@@ -34,4 +30,22 @@ export async function createActivity(token, activity) {
     const result = await response.json();
     throw Error(result.message);
   }
+}
+
+export async function deleteActivity(token, id) {
+  const response = await fetch(`${API}/activities/${id}`, {
+    method: "DELETE",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw Error(result.message);
+  }
+
+  return result;
 }
