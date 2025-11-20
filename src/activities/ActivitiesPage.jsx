@@ -22,7 +22,7 @@ export default function ActivitiesPage() {
     try {
       setError(null);
       await deleteActivity(token, id);
-      syncActivities();
+      await syncActivities();
     } catch (err) {
       setError(err.message);
     }
